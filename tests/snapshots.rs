@@ -1983,6 +1983,24 @@ fn wrap_after_first_arg_align_per_command_override_wins() {
 }
 
 #[test]
+fn autosort_respects_private_link_order_override() {
+    let mut registry = CommandRegistry::load().unwrap();
+    registry
+        .merge_yaml_overrides(
+            "commands:\n  target_link_libraries:\n    kwargs:\n      PRIVATE:\n        no_autosort: true\n",
+        )
+        .unwrap();
+    let config = Config {
+        enable_sort: true,
+        autosort: true,
+        ..Config::default()
+    };
+    let input = "target_link_libraries(app PRIVATE zebra apple)\n";
+    let output = format_source_with_registry(input, &config, &registry).unwrap();
+    insta::assert_snapshot!(output, @"target_link_libraries(app PRIVATE zebra apple)");
+}
+
+#[test]
 fn autosort_does_not_scramble_structural_kwarg_sections() {
     // Autosort must never flat-sort tokens inside a kwarg section
     // whose spec declares required header positionals, nested
