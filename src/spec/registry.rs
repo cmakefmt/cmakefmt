@@ -573,6 +573,7 @@ fn merge_kwarg(base: &mut KwargSpec, override_kwarg: KwargSpecOverride) {
     if let Some(nargs) = override_kwarg.nargs {
         base.nargs = nargs;
     }
+    base.no_autosort |= override_kwarg.no_autosort;
 
     merge_flags(&mut base.flags, override_kwarg.flags);
 
@@ -1377,6 +1378,18 @@ mod tests {
         assert!(form.flags.contains("GET_RAW"));
         assert!(form.flags.contains("STRING_ENCODE"));
         assert!(form.kwargs.contains_key("ERROR_VARIABLE"));
+    }
+
+    #[test]
+    fn no_autosort_override_merges_with_builtin_keyword() {
+        let mut registry = CommandRegistry::load().unwrap();
+        registry
+            .merge_toml_overrides(
+                "[commands.target_link_libraries.kwargs.PRIVATE]\nno_autosort = true\n",
+            )
+            .unwrap();
+        let form = registry.get("target_link_libraries").form_for(None);
+        assert!(form.kwargs["PRIVATE"].no_autosort);
     }
 
     #[test]
