@@ -33,5 +33,14 @@
     "tailwind-merge": "^3.7.0",
     "tailwind-variants": "^4.0.1",
     "tailwindcss": "^4.3.5"
+  },
+  "overrides": {
+    "svgo": {
+      "css-what": "^8.1.0",
+      "css-select": {
+        "css-what": "^8.1.0",
+        "domutils": "^4.1.2"
+      }
+    }
   }
 }
