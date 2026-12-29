@@ -17,6 +17,8 @@ This project follows a simple changelog discipline:
 
 ### Fixed
 
+- Fix Cargo installs that could select dependencies requiring a newer Rust
+  version, including during pre-commit hook setup.
 - Reserve space for the closing parenthesis when packing arguments with
   `wrap_after_first_arg`, avoiding an unnecessary standalone `)` when the
   arguments fill `line_width` exactly (#259).
